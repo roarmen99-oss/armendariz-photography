@@ -1,6 +1,6 @@
 {
 /*FOTOS*/
-const orden='11982205 41767109 r02632 17862637 19849852 10792361 37693645 40950131 39837549 11756639 38763022 40950132 23492500 r02651 23492495 38702228 17645607 38261912 29568292 29568293 17830972 18042325 17204944 16274492 38719481 r06278 r06552 41397342 17204797'.split(' ');
+const orden='41767109 r03701 r07286 r02632 17862637 19849852 10792361 37693645 40950131 39837549 11756639 38763022 40950132 23492500 r02651 23492495 38702228 17645607 38261912 29568292 29568293 17830972 18042325 17204944 r05256 38719481 r06278 r06552 41397342 17204797'.split(' ');
 const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Foto ampliada
@@ -117,7 +117,7 @@ $('env').onclick=()=>{navigator.clipboard?.writeText(dice()).then(()=>$('ok').te
 
 if($('pared')){
 // Impresiones: medidas en cm, lado corto y lado largo
-const pz='38702228 17862637 10960836 18042325 19849852 17204944 16274492 17204797'.split(' ').map(i=>fotos.find(f=>f[0]===i)),md=[[40,60],[60,90],[100,150]];let pi=0,mi=1;
+const pz='38702228 17862637 10960836 19849852 17204944 38261912 17204797'.split(' ').map(i=>fotos.find(f=>f[0]===i)),md=[[40,60],[60,90],[100,150]];let pi=0,mi=1;
 const cuelga=()=>{const f=pz[pi],v=f[1]<1,[a,b]=md[mi],P=$('pared').style;P.setProperty('--c',f[4]);P.setProperty('--w',v?a:b);P.setProperty('--r',v?'2/3':'3/2');$('obra').src=`/img/${f[0]}.jpg`;$('obra').alt=f[3];
  $('piezas').querySelectorAll('button').forEach((x,i)=>x.ariaPressed=i===pi);$('medidas').querySelectorAll('button').forEach((x,i)=>x.ariaPressed=i===mi)};
 $('piezas').innerHTML=pz.map((f,i)=>`<button style="--r:${f[1]}" data-i="${i}" aria-label="${f[3]}"><img loading="lazy" src="/img/t/${f[0]}.jpg" alt=""></button>`).join('');

@@ -6,8 +6,18 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/series/leones",
-      "destination": "/series/americano",
+      "source": "/series/americano",
+      "destination": "/series/leones",
+      "permanent": false
+    },
+    {
+      "source": "/series/beisbol",
+      "destination": "/series/leones",
+      "permanent": false
+    },
+    {
+      "source": "/series/amazonas",
+      "destination": "/series",
       "permanent": false
     }
   ]

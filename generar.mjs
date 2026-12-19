@@ -9,11 +9,9 @@ const uno=h=>h.replace('<h2>','<h1>').replace('</h2>','</h1>');
 
 // Para agregar una serie: ruta, nombre, línea, foto de portada, encuadre y fotos
 const series=[
-['rockotitlan','Rockotitlán','Abominablez en vivo, con humo, neón y luz roja.','41767109','60% 50%','41397342 r06278 r06637 r06552 r06467 r06075 41767109'],
-['rockland','Rockland','Del escenario a las gradas de la Arena CDMX.','r05014','50% 24%','r05106 r05007 r05033 r04919 ig-rockland r05014'],
-['americano','Americano','Leones Anáhuac, desde la línea: noche, golpes y lluvia.','r03701','42% 50%','r03411 r05256 r03316 r02861 r02858 39837549 r03200 r03072 r03701'],
-['beisbol','Beisbol','Leones Anáhuac, del montículo a la caja de bateo.','r07209','50% 40%','40950132 r07273 r07144 r07211 r07286 r07594 r07328 r07688 r07685 r07684 r07867 r07743 r07747 r07353 r07028 r07383 r07385 40950131 r07782 r07561 r07209'],
-['amazonas','Amazonas','Un pescador y su canoa, Perú.','38719481','50% 14%','38719480 38719481']];
+['leones','Leones','Americano y beisbol de la Anáhuac, desde la línea.','r03701','42% 50%','r03411 r05256 r03316 39837549 r07209 r07286 r07688 40950132 r03701'],
+['rockotitlan','Rockotitlán','Abominablez en vivo, con humo, neón y luz roja.','41767109','60% 50%','41397342 r06278 r06552 41767109'],
+['rockland','Rockland','Del escenario a las gradas de la Arena CDMX.','r05014','50% 24%','r05106 r05033 ig-rockland r05014']];
 const n=s=>s[5].split(' ').length+' fotos';
 const capas=(c='')=>`<div class="capas ${c}">${series.map(s=>`<a href="/series/${s[0]}"><img src="/img/${s[3]}.jpg" alt="${F(s[3])[3]}" loading="lazy" style="object-position:${s[4]};view-transition-name:s-${s[0]}"><span><b>${s[1]}</b><small>${n(s)}</small></span></a>`).join('')}</div>`;
 // Las horizontales van a todo lo ancho; las verticales, de tres en tres o en pares
@@ -71,7 +69,7 @@ ${P.color}
 ${P.revelado}
 <section class="sec pad indice"><a href="/trabajo">Trabajo<small>${fotos.length} fotos para filtrar</small></a><a href="/servicios">Servicios<small>Conciertos, deporte, danza, retrato</small></a><a href="/impresiones">Impresiones<small>Míralas a escala en una pared</small></a><a href="/estudio">Estudio<small>Quién está detrás de la cámara</small></a></section>
 ${llama}`},
-{ruta:'series',titulo:'Series | '+N,desc:'Series de fotografía: Rockotitlán, Rockland, futbol americano, beisbol y Amazonas.',foto:'41767109',html:`<section><div class="pad enca"><h1>Series</h1><p>Cinco trabajos completos, de los foros de la CDMX al Amazonas.</p></div>${capas('filas')}</section>`},
+{ruta:'series',titulo:'Series | '+N,desc:'Series de fotografía: Leones Anáhuac, Rockotitlán y Rockland.',foto:'41767109',html:`<section><div class="pad enca"><h1>Series</h1><p>Tres trabajos completos: una cancha y dos escenarios.</p></div>${capas('filas')}</section>`},
 ...series.map((s,i)=>{const z=series[(i+1)%series.length];return {ruta:'series/'+s[0],titulo:`${s[1]} | ${N}`,desc:s[2],foto:s[3],interior:false,html:`<section class="portadilla"><img src="/img/${s[3]}.jpg" alt="${F(s[3])[3]}" style="object-position:${s[4]};view-transition-name:s-${s[0]}"><div class="pad"><h1>${s[1]}</h1><p>${s[2]}</p></div></section>
 ${mosaico(s)}
 <a class="sigue" href="/series/${z[0]}"><img src="/img/${z[3]}.jpg" alt="" loading="lazy" style="object-position:${z[4]}"><span class="pad">Siguiente serie<b>${z[1]}</b></span></a>`}}),
