@@ -1,0 +1,7 @@
+# Se generan solos con: node generar.mjs
+public/*.html
+public/series/
+public/estilo.css
+public/app.js
+public/sitemap.xml
+public/robots.txt
