@@ -3,5 +3,12 @@
   "installCommand": "",
   "buildCommand": "node generar.mjs",
   "outputDirectory": "public",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/series/leones",
+      "destination": "/series/americano",
+      "permanent": false
+    }
+  ]
 }

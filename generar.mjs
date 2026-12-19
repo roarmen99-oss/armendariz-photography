@@ -11,12 +11,18 @@ const uno=h=>h.replace('<h2>','<h1>').replace('</h2>','</h1>');
 const series=[
 ['rockotitlan','Rockotitlán','Abominablez en vivo, con humo, neón y luz roja.','41767109','60% 50%','41397342 r06278 r06637 r06552 r06467 r06075 41767109'],
 ['rockland','Rockland','Del escenario a las gradas de la Arena CDMX.','r05014','50% 24%','r05106 r05007 r05033 r04919 ig-rockland r05014'],
-['leones','Leones','Americano y beisbol de la Anáhuac, desde la línea.','39837549','50% 36%','40950131 40950132 39837549'],
+['americano','Americano','Leones Anáhuac, desde la línea: noche, golpes y lluvia.','r03701','42% 50%','r03411 r05256 r03316 r02861 r02858 39837549 r03200 r03072 r03701'],
+['beisbol','Beisbol','Leones Anáhuac, del montículo a la caja de bateo.','r07209','50% 40%','40950132 r07273 r07144 r07211 r07286 r07594 r07328 r07688 r07685 r07684 r07867 r07743 r07747 r07353 r07028 r07383 r07385 40950131 r07782 r07561 r07209'],
 ['amazonas','Amazonas','Un pescador y su canoa, Perú.','38719481','50% 14%','38719480 38719481']];
 const n=s=>s[5].split(' ').length+' fotos';
 const capas=(c='')=>`<div class="capas ${c}">${series.map(s=>`<a href="/series/${s[0]}"><img src="/img/${s[3]}.jpg" alt="${F(s[3])[3]}" loading="lazy" style="object-position:${s[4]};view-transition-name:s-${s[0]}"><span><b>${s[1]}</b><small>${n(s)}</small></span></a>`).join('')}</div>`;
+// Las horizontales van a todo lo ancho; las verticales, de tres en tres o en pares
 const mosaico=s=>{const l=s[5].split(' ').map(F),v=l.filter(f=>f[1]<1).length;let k=0;
- return `<div class="mosaico" data-f="${s[5]}">${l.map((f,i)=>{const c=f[1]>1?'ancha':v%3===0?'tercio':v%2&&++k===v?'sola':'';return `<button class="${c}" style="--r:${f[1]};--c:${f[4]}" data-i="${i}" aria-label="Ampliar: ${f[3]}"><img src="/img/${f[0]}.jpg" alt="${f[3]}" loading="lazy"></button>`}).join('')}</div>`};
+ const c=l.map(f=>f[1]>1?'ancha':v%3===0?'tercio':v%2&&++k===v?'sola':'');
+ const par=Math.max(...l.filter((f,i)=>!c[i]).map(f=>f[1]),0);
+ let t=0;c.forEach((x,i)=>{t=x==='tercio'?t+1:0;if(t%2&&c[i+1]!=='tercio'&&x==='tercio')c[i]='tercio nones'});
+ return `<div class="mosaico" data-f="${s[5]}">${l.map((f,i)=>{const a=m=>Math.round(Math.min(m[0],m[1]*f[1]));
+ return `<button class="${c[i]}" style="--r:${c[i]?f[1]:par};--c:${f[4]}" data-i="${i}" aria-label="Ampliar: ${f[3]}"><img src="/img/${f[0]}.jpg" srcset="/img/t/${f[0]}.jpg ${a([900,1000])}w, /img/${f[0]}.jpg ${a([1700,1900])}w" sizes="${c[i]==='ancha'?'100vw':c[i].startsWith('tercio')?`(max-width:700px) ${c[i]==='tercio'?50:100}vw, 34vw`:'50vw'}" alt="${f[3]}" loading="lazy"></button>`}).join('')}</div>`};
 const llama='<section class="llama pad"><h2>¿Qué vamos a fotografiar?</h2><a href="/contacto">Cotizar una sesión</a></section>';
 
 const menu=[['series','Series'],['trabajo','Trabajo'],['servicios','Servicios'],['impresiones','Impresiones'],['estudio','Estudio']];
@@ -65,7 +71,7 @@ ${P.color}
 ${P.revelado}
 <section class="sec pad indice"><a href="/trabajo">Trabajo<small>${fotos.length} fotos para filtrar</small></a><a href="/servicios">Servicios<small>Conciertos, deporte, danza, retrato</small></a><a href="/impresiones">Impresiones<small>Míralas a escala en una pared</small></a><a href="/estudio">Estudio<small>Quién está detrás de la cámara</small></a></section>
 ${llama}`},
-{ruta:'series',titulo:'Series | '+N,desc:'Series de fotografía: Rockotitlán, Rockland, Leones Anáhuac y Amazonas.',foto:'41767109',html:`<section><div class="pad enca"><h1>Series</h1><p>Cuatro trabajos completos, de los foros de la CDMX al Amazonas.</p></div>${capas('filas')}</section>`},
+{ruta:'series',titulo:'Series | '+N,desc:'Series de fotografía: Rockotitlán, Rockland, futbol americano, beisbol y Amazonas.',foto:'41767109',html:`<section><div class="pad enca"><h1>Series</h1><p>Cinco trabajos completos, de los foros de la CDMX al Amazonas.</p></div>${capas('filas')}</section>`},
 ...series.map((s,i)=>{const z=series[(i+1)%series.length];return {ruta:'series/'+s[0],titulo:`${s[1]} | ${N}`,desc:s[2],foto:s[3],interior:false,html:`<section class="portadilla"><img src="/img/${s[3]}.jpg" alt="${F(s[3])[3]}" style="object-position:${s[4]};view-transition-name:s-${s[0]}"><div class="pad"><h1>${s[1]}</h1><p>${s[2]}</p></div></section>
 ${mosaico(s)}
 <a class="sigue" href="/series/${z[0]}"><img src="/img/${z[3]}.jpg" alt="" loading="lazy" style="object-position:${z[4]}"><span class="pad">Siguiente serie<b>${z[1]}</b></span></a>`}}),
